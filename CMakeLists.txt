@@ -13,6 +13,13 @@ find_package(VulkanHeaders CONFIG REQUIRED)
 find_package(GLEW CONFIG REQUIRED)
 find_package(GTest CONFIG REQUIRED)
 
+# Common library
+add_library(aethernx_common
+    src/common/log.cpp
+)
+target_include_directories(aethernx_common PUBLIC ${CMAKE_SOURCE_DIR}/src)
+target_link_libraries(aethernx_common PUBLIC spdlog::spdlog)
+
 # Main executable
 add_executable(aethernx
     src/main.cpp
@@ -21,6 +28,7 @@ add_executable(aethernx
 target_include_directories(aethernx PRIVATE ${CMAKE_SOURCE_DIR}/src)
 
 target_link_libraries(aethernx PRIVATE
+    aethernx_common
     SDL2::SDL2
     SDL2::SDL2main
     imgui::imgui
