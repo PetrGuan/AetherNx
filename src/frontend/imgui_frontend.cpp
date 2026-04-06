@@ -21,7 +21,7 @@ namespace aethernx {
 
 bool ImGuiFrontend::init(const char* title, int width, int height) {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) != 0) {
-        LOG_ERROR(Core, "SDL_Init failed: {}", SDL_GetError());
+        LOG_ERROR(Frontend, "SDL_Init failed: {}", SDL_GetError());
         return false;
     }
 
@@ -37,14 +37,14 @@ bool ImGuiFrontend::init(const char* title, int width, int height) {
     SDL_WindowFlags window_flags = (SDL_WindowFlags)(SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
     window_ = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, window_flags);
     if (!window_) {
-        LOG_ERROR(Core, "SDL_CreateWindow failed: {}", SDL_GetError());
+        LOG_ERROR(Frontend, "SDL_CreateWindow failed: {}", SDL_GetError());
         SDL_Quit();
         return false;
     }
 
     gl_context_ = SDL_GL_CreateContext(window_);
     if (!gl_context_) {
-        LOG_ERROR(Core, "SDL_GL_CreateContext failed: {}", SDL_GetError());
+        LOG_ERROR(Frontend, "SDL_GL_CreateContext failed: {}", SDL_GetError());
         SDL_DestroyWindow(window_);
         SDL_Quit();
         return false;
@@ -58,7 +58,7 @@ bool ImGuiFrontend::init(const char* title, int width, int height) {
     glewExperimental = GL_TRUE;
     GLenum glew_err = glewInit();
     if (glew_err != GLEW_OK) {
-        LOG_ERROR(Core, "glewInit failed: {}", (const char*)glewGetErrorString(glew_err));
+        LOG_ERROR(Frontend, "glewInit failed: {}", (const char*)glewGetErrorString(glew_err));
         SDL_GL_DeleteContext(gl_context_);
         SDL_DestroyWindow(window_);
         SDL_Quit();
@@ -79,7 +79,7 @@ bool ImGuiFrontend::init(const char* title, int width, int height) {
     ImGui_ImplSDL2_InitForOpenGL(window_, gl_context_);
     ImGui_ImplOpenGL3_Init("#version 150");
 
-    LOG_INFO(Core, "ImGui frontend initialized ({}x{})", width, height);
+    LOG_INFO(Frontend, "ImGui frontend initialized ({}x{})", width, height);
     return true;
 }
 
@@ -97,7 +97,7 @@ void ImGuiFrontend::shutdown() {
         window_ = nullptr;
     }
     SDL_Quit();
-    LOG_INFO(Core, "ImGui frontend shut down");
+    LOG_INFO(Frontend, "ImGui frontend shut down");
 }
 
 void ImGuiFrontend::beginFrame() {
@@ -129,8 +129,9 @@ void ImGuiFrontend::beginFrame() {
 void ImGuiFrontend::endFrame() {
     ImGui::Render();
 
-    ImGuiIO& io = ImGui::GetIO();
-    glViewport(0, 0, (int)io.DisplaySize.x, (int)io.DisplaySize.y);
+    int display_w, display_h;
+    SDL_GL_GetDrawableSize(window_, &display_w, &display_h);
+    glViewport(0, 0, display_w, display_h);
     glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
