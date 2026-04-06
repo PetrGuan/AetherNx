@@ -1,0 +1,16 @@
+{
+  "name": "aethernx",
+  "version-string": "0.1.0",
+  "description": "Next-generation Nintendo Switch emulator",
+  "dependencies": [
+    "sdl2",
+    {
+      "name": "imgui",
+      "features": ["opengl3-binding", "vulkan-binding"]
+    },
+    "spdlog",
+    "vulkan-headers",
+    "glew",
+    "gtest"
+  ]
+}
