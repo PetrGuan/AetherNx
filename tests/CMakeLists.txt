@@ -3,3 +3,7 @@
 add_executable(test_log common/test_log.cpp)
 target_link_libraries(test_log PRIVATE aethernx_common GTest::gtest GTest::gtest_main)
 add_test(NAME test_log COMMAND test_log)
+
+add_executable(test_hardware_config core/hardware/test_hardware_config.cpp)
+target_link_libraries(test_hardware_config PRIVATE aethernx_core GTest::gtest GTest::gtest_main)
+add_test(NAME test_hardware_config COMMAND test_hardware_config)

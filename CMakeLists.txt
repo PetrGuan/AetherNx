@@ -20,6 +20,13 @@ add_library(aethernx_common
 target_include_directories(aethernx_common PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(aethernx_common PUBLIC spdlog::spdlog)
 
+# Core library
+add_library(aethernx_core
+    src/core/hardware/hardware_config.cpp
+)
+target_include_directories(aethernx_core PUBLIC ${CMAKE_SOURCE_DIR}/src)
+target_link_libraries(aethernx_core PUBLIC aethernx_common)
+
 # Main executable
 add_executable(aethernx
     src/main.cpp
@@ -29,6 +36,7 @@ target_include_directories(aethernx PRIVATE ${CMAKE_SOURCE_DIR}/src)
 
 target_link_libraries(aethernx PRIVATE
     aethernx_common
+    aethernx_core
     SDL2::SDL2
     SDL2::SDL2main
     imgui::imgui
