@@ -17,8 +17,9 @@ public:
     u32 bssSize() const { return bss_size_; }
 
 private:
-    bool decompressSegment(const u8* nso_data, u32 file_offset, u32 compressed_size,
-                            u32 decompressed_size, bool compressed, std::vector<u8>& out);
+    bool decompressSegment(const u8* nso_data, size_t nso_size, u32 file_offset,
+                            u32 compressed_size, u32 decompressed_size, bool compressed,
+                            std::vector<u8>& out);
     std::vector<u8> text_, rodata_, data_;
     u32 text_mem_offset_ = 0, rodata_mem_offset_ = 0, data_mem_offset_ = 0;
     u32 text_decompressed_size_ = 0, rodata_decompressed_size_ = 0, data_decompressed_size_ = 0;

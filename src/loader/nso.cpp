@@ -30,19 +30,19 @@ bool NsoLoader::load(const u8* data, size_t size) {
     bool data_compressed = (flags_ & 0x04) != 0;
 
     if (text_decompressed_size_ > 0) {
-        if (!decompressSegment(data, text_file_offset, text_compressed_size,
+        if (!decompressSegment(data, size, text_file_offset, text_compressed_size,
                                 text_decompressed_size_, text_compressed, text_)) {
             LOG_ERROR(Loader, "NSO: Failed to decompress .text"); return false;
         }
     }
     if (rodata_decompressed_size_ > 0) {
-        if (!decompressSegment(data, rodata_file_offset, rodata_compressed_size,
+        if (!decompressSegment(data, size, rodata_file_offset, rodata_compressed_size,
                                 rodata_decompressed_size_, rodata_compressed, rodata_)) {
             LOG_ERROR(Loader, "NSO: Failed to decompress .rodata"); return false;
         }
     }
     if (data_decompressed_size_ > 0) {
-        if (!decompressSegment(data, data_file_offset, data_compressed_size,
+        if (!decompressSegment(data, size, data_file_offset, data_compressed_size,
                                 data_decompressed_size_, data_compressed, data_)) {
             LOG_ERROR(Loader, "NSO: Failed to decompress .data"); return false;
         }
@@ -53,9 +53,19 @@ bool NsoLoader::load(const u8* data, size_t size) {
     return true;
 }
 
-bool NsoLoader::decompressSegment(const u8* nso_data, u32 file_offset, u32 compressed_size,
-                                    u32 decompressed_size, bool compressed, std::vector<u8>& out) {
+bool NsoLoader::decompressSegment(const u8* nso_data, size_t nso_size, u32 file_offset,
+                                    u32 compressed_size, u32 decompressed_size, bool compressed,
+                                    std::vector<u8>& out) {
     if (decompressed_size == 0) { out.clear(); return true; }
+
+    // Bounds check: ensure we don't read past the NSO buffer
+    size_t read_size = compressed ? compressed_size : decompressed_size;
+    if (static_cast<size_t>(file_offset) + read_size > nso_size) {
+        LOG_ERROR(Loader, "NSO: Segment at offset {:#x} + size {:#x} exceeds NSO size {:#x}",
+                  file_offset, read_size, nso_size);
+        return false;
+    }
+
     if (!compressed) {
         out.assign(nso_data + file_offset, nso_data + file_offset + decompressed_size);
         return true;

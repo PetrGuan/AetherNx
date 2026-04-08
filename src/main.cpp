@@ -20,7 +20,16 @@ int main(int argc, char* argv[]) {
     frontend.setHardwareConfig(hw_config);
 
     // Look for keys in ~/.aethernx/prod.keys or ~/.switch/prod.keys
-    auto home = std::filesystem::path(getenv("HOME"));
+    // Windows uses USERPROFILE, Unix uses HOME
+    const char* home_env = getenv("HOME");
+#ifdef _WIN32
+    if (!home_env) home_env = getenv("USERPROFILE");
+#endif
+    if (!home_env) {
+        LOG_WARN(Core, "Could not determine home directory");
+        home_env = ".";
+    }
+    auto home = std::filesystem::path(home_env);
     auto keys_path = home / ".aethernx" / "prod.keys";
     if (!std::filesystem::exists(keys_path)) {
         keys_path = home / ".switch" / "prod.keys";

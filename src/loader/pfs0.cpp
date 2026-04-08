@@ -33,7 +33,13 @@ bool Pfs0::parse(const u8* data, size_t size) {
 
 std::string Pfs0::fileName(u32 index) const {
     if (index >= file_count_) return "";
-    return reinterpret_cast<const char*>(string_table_ + entries_[index].string_offset);
+    u32 offset = entries_[index].string_offset;
+    if (offset >= string_table_size_) return "";
+    // Bounded string construction — don't read past string table
+    size_t max_len = string_table_size_ - offset;
+    const char* start = reinterpret_cast<const char*>(string_table_ + offset);
+    size_t len = strnlen(start, max_len);
+    return std::string(start, len);
 }
 
 std::pair<const u8*, size_t> Pfs0::fileData(u32 index) const {

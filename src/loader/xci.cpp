@@ -23,6 +23,11 @@ bool XciLoader::parseCardHeader() {
         LOG_ERROR(Loader, "XCI: File too small for CardHeader");
         return false;
     }
+    // XCI layout: 0x0000-0x0FFF = CardKeyArea (initial data, 4KB)
+    //             0x1000-0x11FF = CardHeader (RSA sig 0x100 + header 0x100)
+    // HEAD magic is at CardHeader + 0x100 = absolute offset 0x1100
+    // PartitionFsHeaderAddress is at HEAD + 0x30 = absolute offset 0x1130
+    // See: https://switchbrew.org/wiki/XCI
     const u8* magic_ptr = mapped_file_.data() + 0x1100;
     if (std::memcmp(magic_ptr, "HEAD", 4) != 0) {
         LOG_ERROR(Loader, "XCI: Invalid CardHeader magic");
