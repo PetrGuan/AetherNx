@@ -7,3 +7,7 @@ add_test(NAME test_log COMMAND test_log)
 add_executable(test_hardware_config core/hardware/test_hardware_config.cpp)
 target_link_libraries(test_hardware_config PRIVATE aethernx_core GTest::gtest GTest::gtest_main)
 add_test(NAME test_hardware_config COMMAND test_hardware_config)
+
+add_executable(test_key_manager loader/test_key_manager.cpp)
+target_link_libraries(test_key_manager PRIVATE aethernx_loader GTest::gtest GTest::gtest_main)
+add_test(NAME test_key_manager COMMAND test_key_manager)
