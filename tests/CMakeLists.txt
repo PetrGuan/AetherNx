@@ -15,3 +15,7 @@ add_test(NAME test_key_manager COMMAND test_key_manager)
 add_executable(test_crypto loader/test_crypto.cpp)
 target_link_libraries(test_crypto PRIVATE aethernx_loader GTest::gtest GTest::gtest_main)
 add_test(NAME test_crypto COMMAND test_crypto)
+
+add_executable(test_pfs0 loader/test_pfs0.cpp)
+target_link_libraries(test_pfs0 PRIVATE aethernx_loader GTest::gtest GTest::gtest_main)
+add_test(NAME test_pfs0 COMMAND test_pfs0)

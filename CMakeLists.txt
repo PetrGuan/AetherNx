@@ -35,6 +35,7 @@ target_link_libraries(aethernx_core PUBLIC aethernx_common)
 add_library(aethernx_loader
     src/loader/key_manager.cpp
     src/loader/crypto.cpp
+    src/loader/pfs0.cpp
 )
 target_include_directories(aethernx_loader PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(aethernx_loader PUBLIC
