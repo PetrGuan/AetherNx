@@ -11,3 +11,7 @@ add_test(NAME test_hardware_config COMMAND test_hardware_config)
 add_executable(test_key_manager loader/test_key_manager.cpp)
 target_link_libraries(test_key_manager PRIVATE aethernx_loader GTest::gtest GTest::gtest_main)
 add_test(NAME test_key_manager COMMAND test_key_manager)
+
+add_executable(test_crypto loader/test_crypto.cpp)
+target_link_libraries(test_crypto PRIVATE aethernx_loader GTest::gtest GTest::gtest_main)
+add_test(NAME test_crypto COMMAND test_crypto)
