@@ -57,6 +57,7 @@ find_package(OpenGL REQUIRED)
 add_library(aethernx_frontend
     src/frontend/imgui_frontend.cpp
     src/frontend/backends/imgui_impl_sdl2.cpp
+    src/frontend/hex_viewer.cpp
 )
 target_include_directories(aethernx_frontend PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(aethernx_frontend PUBLIC
@@ -64,6 +65,7 @@ target_link_libraries(aethernx_frontend PUBLIC
     SDL2::SDL2
     imgui::imgui
     OpenGL::GL
+    capstone::capstone
 )
 if (NOT APPLE)
     target_link_libraries(aethernx_frontend PUBLIC GLEW::GLEW)
