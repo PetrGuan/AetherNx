@@ -124,6 +124,7 @@ void ImGuiFrontend::beginFrame() {
     if (show_about_) {
         drawAboutWindow();
     }
+    hex_viewer_.draw();
 }
 
 void ImGuiFrontend::endFrame() {
@@ -142,9 +143,10 @@ void ImGuiFrontend::endFrame() {
 void ImGuiFrontend::drawMenuBar() {
     if (ImGui::BeginMainMenuBar()) {
         if (ImGui::BeginMenu("File")) {
-            ImGui::BeginDisabled(true);
-            ImGui::MenuItem("Load ROM...");
-            ImGui::EndDisabled();
+            if (ImGui::MenuItem("Load ROM...", "Ctrl+O")) {
+                // ROM loading is triggered via command line arg or loadRom() call
+                // A file dialog would go here in the future
+            }
             ImGui::Separator();
             if (ImGui::MenuItem("Exit")) {
                 should_close_ = true;
@@ -185,6 +187,26 @@ void ImGuiFrontend::drawAboutWindow() {
         }
     }
     ImGui::End();
+}
+
+void ImGuiFrontend::loadRom(const std::filesystem::path& path) {
+    if (!keys_loaded_) {
+        if (keys_path_.empty() || !rom_loader_.loadKeys(keys_path_)) {
+            LOG_ERROR(Frontend, "Failed to load keys from {}", keys_path_.string());
+            return;
+        }
+        keys_loaded_ = true;
+    }
+
+    LOG_INFO(Frontend, "Loading ROM: {}", path.string());
+    loaded_rom_ = rom_loader_.loadXci(path);
+
+    if (loaded_rom_.valid) {
+        LOG_INFO(Frontend, "ROM loaded successfully! Title ID: {}", loaded_rom_.title_id);
+        hex_viewer_.setData(loaded_rom_.main_nso.textSegment(), "main .text");
+    } else {
+        LOG_ERROR(Frontend, "Failed to load ROM: {}", path.string());
+    }
 }
 
 } // namespace aethernx

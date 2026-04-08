@@ -62,6 +62,7 @@ add_library(aethernx_frontend
 target_include_directories(aethernx_frontend PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(aethernx_frontend PUBLIC
     aethernx_core
+    aethernx_loader
     SDL2::SDL2
     imgui::imgui
     OpenGL::GL

@@ -1,6 +1,7 @@
 #include "common/log.h"
 #include "core/hardware/hardware_config.h"
 #include "frontend/imgui_frontend.h"
+#include <filesystem>
 
 int main(int argc, char* argv[]) {
     aethernx::log::init();
@@ -17,6 +18,24 @@ int main(int argc, char* argv[]) {
     }
 
     frontend.setHardwareConfig(hw_config);
+
+    // Look for keys in ~/.aethernx/prod.keys or ~/.switch/prod.keys
+    auto home = std::filesystem::path(getenv("HOME"));
+    auto keys_path = home / ".aethernx" / "prod.keys";
+    if (!std::filesystem::exists(keys_path)) {
+        keys_path = home / ".switch" / "prod.keys";
+    }
+    if (std::filesystem::exists(keys_path)) {
+        LOG_INFO(Core, "Found keys at: {}", keys_path.string());
+    } else {
+        LOG_WARN(Core, "No prod.keys found at ~/.aethernx/ or ~/.switch/");
+    }
+    frontend.setKeysPath(keys_path);
+
+    // If ROM path provided as argument, load it
+    if (argc > 1) {
+        frontend.loadRom(argv[1]);
+    }
 
     while (!frontend.shouldClose()) {
         frontend.beginFrame();
