@@ -40,6 +40,7 @@ add_library(aethernx_loader
     src/loader/xci.cpp
     src/loader/nca.cpp
     src/loader/cnmt.cpp
+    src/loader/nso.cpp
 )
 target_include_directories(aethernx_loader PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(aethernx_loader PUBLIC

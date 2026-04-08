@@ -23,3 +23,7 @@ add_test(NAME test_pfs0 COMMAND test_pfs0)
 add_executable(test_hfs0 loader/test_hfs0.cpp)
 target_link_libraries(test_hfs0 PRIVATE aethernx_loader GTest::gtest GTest::gtest_main)
 add_test(NAME test_hfs0 COMMAND test_hfs0)
+
+add_executable(test_nso loader/test_nso.cpp)
+target_link_libraries(test_nso PRIVATE aethernx_loader GTest::gtest GTest::gtest_main)
+add_test(NAME test_nso COMMAND test_nso)
