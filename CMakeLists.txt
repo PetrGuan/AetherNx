@@ -12,10 +12,14 @@ find_package(spdlog CONFIG REQUIRED)
 find_package(VulkanHeaders CONFIG REQUIRED)
 find_package(GLEW CONFIG REQUIRED)
 find_package(GTest CONFIG REQUIRED)
+find_package(OpenSSL REQUIRED)
+find_package(lz4 CONFIG REQUIRED)
+find_package(capstone CONFIG REQUIRED)
 
 # Common library
 add_library(aethernx_common
     src/common/log.cpp
+    src/common/mapped_file.cpp
 )
 target_include_directories(aethernx_common PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(aethernx_common PUBLIC spdlog::spdlog)
@@ -26,6 +30,18 @@ add_library(aethernx_core
 )
 target_include_directories(aethernx_core PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(aethernx_core PUBLIC aethernx_common)
+
+# Loader library
+add_library(aethernx_loader
+    src/loader/key_manager.cpp
+)
+target_include_directories(aethernx_loader PUBLIC ${CMAKE_SOURCE_DIR}/src)
+target_link_libraries(aethernx_loader PUBLIC
+    aethernx_common
+    OpenSSL::Crypto
+    lz4::lz4
+    capstone::capstone
+)
 
 # Frontend library
 find_package(OpenGL REQUIRED)
@@ -54,6 +70,7 @@ target_include_directories(aethernx PRIVATE ${CMAKE_SOURCE_DIR}/src)
 
 target_link_libraries(aethernx PRIVATE
     aethernx_frontend
+    aethernx_loader
     SDL2::SDL2main
 )
 

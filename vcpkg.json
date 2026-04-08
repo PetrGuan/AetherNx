@@ -11,6 +11,9 @@
     "spdlog",
     "vulkan-headers",
     "glew",
-    "gtest"
+    "gtest",
+    "openssl",
+    "lz4",
+    "capstone"
   ]
 }
