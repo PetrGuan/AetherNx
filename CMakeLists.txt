@@ -37,6 +37,7 @@ add_library(aethernx_loader
     src/loader/crypto.cpp
     src/loader/pfs0.cpp
     src/loader/hfs0.cpp
+    src/loader/xci.cpp
 )
 target_include_directories(aethernx_loader PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(aethernx_loader PUBLIC
